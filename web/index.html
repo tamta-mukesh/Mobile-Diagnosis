@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112d2c"><title>Fieldbench · Android diagnostics</title><link rel="stylesheet" href="/style.css"></head><body>
+<aside><div class="brand"><b class="mark">∿</b> Fieldbench</div><div class="sub">Android diagnostics</div><nav aria-label="Workspace"><button data-tab="Inspection">Inspection</button><button data-tab="Hardware">Hardware checks</button><button data-tab="Monitor">Live monitor</button><button data-tab="Inventory">Software inventory</button><button data-tab="Reports">Job reports</button></nav><div class="sidefoot">Local workstation</div></aside>
+<main><header><div>Workbench <span>/</span> <strong id="crumb">Inspection</strong></div><label>Workspace <select id="mode"><option value="live">Live devices</option><option value="demo">Simulation</option></select></label></header>
+<div id="demoFlag" hidden>SIMULATION · All readings and reports in this workspace are fictional.</div>
+<section class="heading"><div><p class="eyebrow">DEVICE WORKSPACE</p><h1 id="title">Inspection</h1></div><div class="controls"><select aria-label="Selected Android device" id="device"></select><button id="refresh" title="Refresh connected devices">Refresh</button></div></section>
+<p role="status" id="status"></p><div id="view"></div></main><div id="printout"></div><script type="module" src="/app.mjs"></script></body></html>
+

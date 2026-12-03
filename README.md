@@ -30,7 +30,7 @@ Under **Job reports**, enter a job number, inspection stage and technician obser
 | Session link expired | Use the complete link from the currently running launcher. |
 | Probe unavailable | Expand the evidence, check authorization and repeat. Android and OEM builds expose different readings. |
 
-Official setup references: [Android Debug Bridge](https://developer.android.com/tools/adb) � [Windows OEM USB drivers](https://developer.android.com/studio/run/oem-usb).
+Official setup references: [Android Debug Bridge](https://developer.android.com/tools/adb) · [Windows OEM USB drivers](https://developer.android.com/studio/run/oem-usb).
 
 ## Compatibility and interpretation
 
@@ -42,7 +42,7 @@ Official setup references: [Android Debug Bridge](https://developer.android.com/
 | Physical component checks | Practice observations | Technician observations | The technician performs the actions on the handset |
 | Job records and exports | Separate demo history | Local live history | Browser storage and print support |
 
-The four automated checks screen reported battery level, battery temperature, free space on /data and available memory. The temperature review band is below 0 �C or at least 45 �C. Storage and memory trigger review below 10% available. These thresholds prompt follow-up. A single sample cannot establish battery degradation, permanent memory pressure or a need for replacement. Coverage counts conclusive automated and manual results out of 16 checks. There is no aggregate device-health score.
+The four automated checks screen reported battery level, battery temperature, free space on /data and available memory. The temperature review band is below 0 °C or at least 45 °C. Storage and memory trigger review below 10% available. These thresholds prompt follow-up. A single sample cannot establish battery degradation, permanent memory pressure or a need for replacement. Coverage counts conclusive automated and manual results out of 16 checks. There is no aggregate device-health score.
 
 ## Development and API
 
@@ -58,4 +58,3 @@ All API endpoints use GET with the session bearer token. GET /api/devices return
 The service checks Host and Origin, requires a fresh session token for API access, and exposes a fixed read-only command list. Device serials are replaced with session-scoped IDs. Reports may contain any customer details the technician deliberately enters. They are stored unencrypted in that browser profile. Export records you need before using **Delete report history**. Downloaded reports are managed separately.
 
 Six automated checks passed using fixture readings, the in-process HTTP handler and a lightweight simulated document. Physical handsets, end-to-end browser rendering, printer output, wireless pairing and OEM compatibility still require workstation verification. Browser-to-USB transport, Android companion software, interactive ADB management and screen mirroring are outside this release. The next validation priority is repeating the same pre/post inspection on multiple real OEM handsets and testing driver recovery, print layout and restricted probes.
-
