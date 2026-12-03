@@ -7,5 +7,7 @@ await writeFile(root('dist/index.html'), html
  .replace('Local workstation</div>', 'USB diagnostics</div>')
  .replace('<button id="refresh"', '<button class="primary" id="usb" disabled>Connect Android</button><button id="refresh"')
  .replace('</body>', '<script type="module">import("/usb.mjs").catch(() => { document.getElementById("status").textContent = "The USB driver could not load. Check your internet connection and reload."; });</script></body>'))
-for (const name of ['app.mjs','demo.mjs','style.css','usb.mjs']) await copyFile(root('web/'+name),root('dist/'+name))
+for (const name of ['app.mjs','demo.mjs','guide.mjs','style.css','usb.mjs']) await copyFile(root('web/'+name),root('dist/'+name))
 await copyFile(root('engine.mjs'),root('dist/engine.mjs'))
+
+
