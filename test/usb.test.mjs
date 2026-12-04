@@ -5,7 +5,7 @@ import vm from 'node:vm'
 
 const source = await readFile(new URL('../web/usb.mjs', import.meta.url), 'utf8')
 
-function setup({open, authenticate, close, authenticators = []}) {
+function setup({open, authenticate, close, authenticators = [], transfers = {}}) {
  const entries = []
  const view = {
   usb: {addEventListener(_, click) { this.click = click }},
@@ -20,7 +20,7 @@ function setup({open, authenticate, close, authenticators = []}) {
  }
  const window = {dispatchEvent() {}}
  const timers = new Map()
- const phone = {serial: 'private-serial', raw: {opened: true, close}, connect: open}
+ const phone = {serial: 'private-serial', raw: {opened: true, close, ...transfers}, connect: open}
  vm.runInNewContext(source.replace(/^import [^\r\n]*\r?\n/gm, ''), {
   document: {getElementById: id => view[id], createElement: () => ({})},
   window, Event,
@@ -90,6 +90,35 @@ test('a phone challenge and the public key handoff appear in the log', async () 
  await ui.click()
  assert.match(ui.log(), /authentication challenge[\s\S]*Sending the browser public key[\s\S]*handshake complete/)
  assert.doesNotMatch(ui.log(), /private-test-data/)
+})
+
+test('USB transfer tracing separates completed writes from a pending reply and restores methods', async () => {
+ const reply = Promise.withResolvers()
+ const write = async (_, bytes) => ({status: 'ok', bytesWritten: bytes.length})
+ const read = () => reply.promise
+ const ui = setup({
+  open: async () => ({readable: {locked: false, async cancel() {}}}),
+  transfers: {transferOut: write, transferIn: read},
+  async authenticate() {
+   const incoming = ui.phone.raw.transferIn(1, 512)
+   await ui.phone.raw.transferOut(2, new Uint8Array(24))
+   await ui.phone.raw.transferOut(2, new Uint8Array(40))
+   await incoming
+  },
+  async close() {
+   ui.phone.raw.opened = false
+   reply.reject(Error('USB closed'))
+  }
+ })
+ const attempt = ui.click()
+ await ui.timer(30000)
+ await attempt
+ assert.match(ui.log(), /USB read 1 \(endpoint 1\) started/)
+ assert.match(ui.log(), /USB write 1 \(endpoint 2\) returned ok \(24 bytes\)/)
+ assert.match(ui.log(), /USB write 2 \(endpoint 2\) returned ok \(40 bytes\)/)
+ assert.doesNotMatch(ui.log(), /USB read 1 .*returned/)
+ assert.equal(ui.phone.raw.transferIn, read)
+ assert.equal(ui.phone.raw.transferOut, write)
 })
 
 test('an opening that outlives cleanup cannot enable a competing retry', async () => {

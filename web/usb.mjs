@@ -31,6 +31,49 @@ function report(message) {
  details.hidden = false
 }
 
+function traceUsbHandshake(device, report) {
+ // Observe this device only. WebADB still owns the streams and all transfers.
+ const restore = []
+ const stop = () => { for (const undo of restore.reverse()) undo() }
+ try {
+  for (const [method, direction] of [['transferOut', 'write'], ['transferIn', 'read']]) {
+   const original = device[method]
+   const descriptor = Object.getOwnPropertyDescriptor(device, method)
+   let count = 0
+   Object.defineProperty(device, method, {
+    configurable: true,
+    async value(endpoint, data) {
+     const number = ++count
+     const label = `USB ${direction} ${number} (endpoint ${endpoint})`
+     // WebADB sends the initial ADB header and payload in separate transfers.
+     const visible = number <= (direction === 'write' ? 2 : 1)
+     if (visible) report(`${label} started.`)
+     try {
+      const result = await original.call(this, endpoint, data)
+      const bytes = direction === 'write' ? result.bytesWritten : result.data?.byteLength
+      if (visible || result.status !== 'ok') {
+       report(`${label} returned ${result.status}${bytes == null ? '' : ` (${bytes} bytes)`}.`)
+      }
+      return result
+     } catch (error) {
+      report(`${label} failed (${error.name || 'Error'}).`)
+      throw error
+     }
+    }
+   })
+   restore.push(() => {
+    if (descriptor) Object.defineProperty(device, method, descriptor)
+    else delete device[method]
+   })
+  }
+ } catch {
+  stop()
+  restore.length = 0
+  report('This browser could not expose USB transfer details.')
+ }
+ return stop
+}
+
 function authenticate(phone, connection, report) {
  const store = new CredentialStore('Fieldbench')
  let challengeSeen = false
@@ -106,7 +149,7 @@ if (!manager) status.textContent = 'Open this page in Chrome or Edge to connect 
 else status.textContent = 'Connect an Android phone with USB debugging enabled.'
 connect.addEventListener('click', async () => {
  connect.disabled = true
- let phone, opening, connection, authentication, active = true, safeToRetry = true
+ let phone, opening, connection, authentication, stopTrace, active = true, safeToRetry = true
  try {
   if (adb) {
    const session = adb
@@ -132,9 +175,14 @@ connect.addEventListener('click', async () => {
   report('Opening USB and claiming the Android debugging interface.')
   opening = phone.connect()
   connection = await withTimeout(opening, 8000, 'USB setup timed out.')
-  report('USB interface claimed. Sending ADB handshake and waiting for the phone.')
-  authentication = authenticate(phone, connection, message => { if (active) report(message) })
+  report('USB interface claimed. Starting the ADB handshake.')
+  const reportHandshake = message => { if (active) report(message) }
+  stopTrace = traceUsbHandshake(phone.raw, reportHandshake)
+  authentication = authenticate(phone, connection, reportHandshake)
   const transport = await withTimeout(authentication, 30000, 'ADB authentication timed out.')
+  active = false
+  stopTrace()
+  stopTrace = undefined
   const session = adb = new Adb(transport)
   model = transport.banner.model || phone.name || 'Android handset'
   connect.textContent = 'Disconnect Android'
@@ -177,6 +225,7 @@ connect.addEventListener('click', async () => {
   report(safeToRetry ? 'Select Connect Android to retry. Close other ADB tools if the interface is busy.'
    : 'Unplug the phone and reload this page before reconnecting.')
  } finally {
+  stopTrace?.()
   connect.disabled = !safeToRetry
  }
 })
