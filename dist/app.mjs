@@ -1,4 +1,5 @@
 import {devices as demoDevices,sample} from './demo.mjs'
+import {guide} from './guide.mjs'
 
 const $=id=>document.getElementById(id)
 const esc=v=>String(v??'Unavailable').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -20,162 +21,149 @@ const hardware={
  'Charging port':'Use a known-good cable and adapter. Observe charging continuity without stressing the connector.',
  'Biometric authentication':'Ask the owner to unlock using an enrolled biometric and record their observation.'
 }
-const say=s=>{$('status').textConteoouÖÚ$z{-®éÜj×ÖÜÙ\šY\×JKÏSX]›Z[Š‹‹œÚ[Ë™š[\Š[X™\‹š\Ñš[š]JJKOSX]›X^
-Ù\šY\Ëš[˜ÛY\Ê	ÉIÊOÌLL‹‹œÚ[Ë™š[\Š[X™\‹š\Ñš[š]JJBˆÛÛœÝO[OŒMŒJ‹[ÊKÊK[ÊJŒLÍBˆË™›ÛIÌLœÞ\Ý[K]ZIÎÙ›ÜŠ]OLÚOMÚJÊÊ^Û][ÊÊK[ÊJšKÍÙË™š[Ý[OIÈÍLŽY	ÎÙË™š[^
-Ýš[™ÊX]œ›Ý[™
-ŠJK‹JŠJNÙËœÝ›ÚÙTÝ[OIÈÙYLÙ‰ÎÙË˜™YÚ[”]
-
-NÙË›[Ý™UÊÍJŠJNÙË›[™UÊËÚYJŠJNÙËœÝ›ÚÙJ
-_BˆËœÝ›ÚÙTÝ[OIÈÌLÍYIÎÙË™š[Ý[OYËœÝ›ÚÙTÝ[NÙË›[™UÚYLŽÛ]\Ý[[ˆÚ[Ë™›Ü‘XXÚ
-
-‹JOOžÚYŠO[[
-^Û\Ý[[Ü™]\›ŸXÛÛœÝLÍŠÚJŠËÚYMŠKÓX]›X^
-Ú[Ë›[™ÝLKJNÚYŠ\Ý
-^ÙË˜™YÚ[”]
-
-NÙË›[Ý™UÊ‹‹›\Ý
-NÙË›[™UÊJŠJNÙËœÝ›ÚÙJ
-_YË™š[™XÝ
-L‹JŠKL‹
-NÛ\ÝVÞJŠW_JBŸB™[˜Ý[Ûˆ[™[ÜŠ
-^Âˆ™]\›ˆ[™[
-	Ò[œÝ[YÛÙØ\™H[™™X]\™\ÉË”™XYXÚØYÙH˜[Y\È[™XÛ\™Y\™Ø\™H™X]\™\Èœ›ÛHHXÚØYÙHX[˜YÙ\‹ˆ™X]\™HXÛ\˜][ÛœÈ[™XØ]H]˜Z[Xš[]HÛ›KÜ‰Ü™XYJ
-OØŠ	Ú[‰Ë	Ô™XY[™[ÜžIËYJN‰ÉßX
-Ê[™[ÜžOÖÉØ\ÉË	ÜÞ\Ý[P\ÉË	Ù™X]\™\É×K›X\
-ÏO˜]Z[ÏÝ[[X\žO‰Ù\ØÊØ\Î‰Õ\Ù\ˆXÚØYÙ\ÉËÞ\Ý[P\Î‰ÔÞ\Ý[HXÚØYÙ\ÉË™X]\™\Î‰ÑXÛ\™Y™X]\™\ÉßVÚ×J_OÜÝ[[X\žO™O‰Ù\ØÊ[™[ÜžVÚ×OÏÉÕ[˜]˜Z[X›IÊ_OÜ™OÙ]Z[Ï˜
-Kš›Ú[Š	ÉÊN‰ÉÊJBŸB˜ÛÛœÝ›Ü›QšY[ÏVÉÐ\Ú[™\ÜÉË	Ò›ØˆØ\™	Ë	ÕXÚšXÚX[‰Ë	ÐÝ\ÝÛY\‰Ë	Ò[œÜXÝ[ÛˆÝYÙIË	Ô™\ÜY›Ø›[IË	Ô™[X\šÜÉ×B™[˜Ý[Ûˆ™\Ü[
-Š^Âˆ™]\›ˆ‰Ù\ØÊ‹š›Ø‹\Ú[™\Üß	ÑšY[™[˜Ú	Ê_H0­ÈXYÛ›ÜÝXÈ™\ÜÚ‰Ü‹œÚ[OÉÔÒSUSUQS”ÔPÕSÓˆ0­È	Î‰ÉßIÙ\ØÊ‹šY
-_H0­È	Ù\ØÊ™]È]J‹[YJKÓØØ[TÝš[™Ê
-J_OÜ‰ÝX›JÉÑ]šXÙIË	Ð[™›ÚY	Ë	Õ™\šYšYYÛÝ™\˜YÙI×KÖÙ\ØÊ‹›[Ù[
-K\ØÊ‹š[™›Ë[™›ÚY
-K\ØÊ‹˜ÛÝ™\˜YÙJWWJ_O‰Ù›Ü›QšY[Ë™š[\ŠOœ‹š›Ø–Ù—JK›X\
-O˜‰Ù\ØÊŠ_OØˆ	Ù\ØÊ‹š›Ø–Ù—J_X
-Kš›Ú[Š	Ïœ‰Ê_OÜ‰ÜÚÝÐÚXÚÜÊ‹˜ÚXÚÜÊ_O•XÚšXÚX[ˆÚYÛ˜]\™H×××××××××××××××××××ÏÜ˜ŸB™[˜Ý[Ûˆ™\ÜšY]Ê
-^ÂˆÛÛœÝ[\™\ÜÊ
-KX[™š[™
-OžšYOO\Ù[XÝY™\Ü
-KÛÛ\X[™š[™
-OžšYOOXÛÛ\\™T™\Ü
-Bˆ]Ý]\[™[
-	Ò[œÜXÝ[Ûˆ™XÛÜ™	Ë‰ÜÛ˜\ÉÔØ]™HHÝ\œ™[™XY[™ÜÈ[™ÝZYYØœÙ\˜][ÛœÈ\ÈH]Y™\Ü‰Î‰Ô[ˆ[ˆ[œÜXÝ[ÛˆÈ™YÚ[ˆH™]È™\Ü‰ßOÜ˜
-ÊÛ˜\Ø]ˆÛ\ÜÏH™ÜšY›Ü›H‰Ù›Ü›QšY[Ë›X\
-O˜X™[‰Ù\ØÊŠ_O[œ]]KYšY[H‰Ù\ØÊŠ_HˆX^[™ÝHŒÌˆ˜[YOH‰Ù\ØÊ›Ø–Ù—_	ÉÊ_HÛX™[˜
-Kš›Ú[Š	ÉÊ_OÙ]‰ØŠ	ÜØ]™IË	ÔØ]™H™\Ü	ËYJ_X‰ÉÊJBˆÝ]
-Ï\[™[
-	ÔØ]™Y™\ÜÉË[›[™ÝØX™[”™\ÜÙ[XÝYHœXÚÔ™\ÜÜ[Ûˆ˜[YOHˆ”Ù[XÝ™\ÜÛÜ[Û‰ÛÜ[ÛœÊ[Ù[XÝY™\Ü
-_OÜÙ[XÝÛX™[ˆ	ØŠ	ØÛX\‰Ë	Ñ[]H™\Ü\ÝÜžIÊ_X‰Ó›ÈØ]™Y™\ÜÈ[ˆ\ÈÛÜšÜÜXÙK‰ÊBˆYŠŠ^ÛÝ]
-Ï\[™[
-	Ô™\Ü™]šY]ÉË™\Ü[
-ŠJØŠ	Üš[	Ë	Ôš[ÈØ]™H‰ÊJØŠ	ÚœÛÛ‰Ë	Ò”ÓÓ‰ÊJØŠ	ØÜÝ‰Ë	ÐÔÕ‰ÊJØŠ	Ú[	Ë	ÒS	ÊJBˆÝ]
-Ï\[™[
-	ÐÛÛ\\™H[œÜXÝ[ÛœÉËX™[ÛÛ\\™HÚ]Ù[XÝYH˜ÛÛ\\™HÜ[Ûˆ˜[YOHˆ”Ù[XÝ[›Ý\ˆ™\ÜÛÜ[Û‰ÛÜ[ÛœÊ[™š[\ŠOžšYOO\‹šY
-KÛÛ\\™T™\Ü
-_OÜÙ[XÝÛX™[˜
-ÊÛÛ\ÝX›JÉÕ\Ý	Ë\ØÊÛÛ\šY
-K\ØÊ‹šY
-WK‹˜ÚXÚÜË›X\
-OžØÛÛœÝXÛÛ\˜ÚXÚÜË™š[™
-Ož›˜[YOOO]›˜[YJNÜ™]\›ˆÙ\ØÊ›˜[YJK˜YÙJËœ™\Ý[	Ó›Ý\ÝY	ÊJÉÈ	ÊÙ\ØÊË™]šY[˜ÙJK˜YÙJœ™\Ý[
-JÉÈ	ÊÙ\ØÊ™]šY[˜ÙJW_JJN‰ÉÊJ_Bˆ™]\›ˆÝ]ŸB™[˜Ý[ÛˆÜ[ÛœÊ[Ù[
-^Ü™]\›ˆ[›X\
-O˜Ü[Ûˆ˜[YOH‰Ù\ØÊšY
-_Hˆ	ÜÙ[OO^šYÉÜÙ[XÝY	Î‰ÉßO‰Ù\ØÊš›Ø–ÉÒ›ØˆØ\™	×_›[Ù[
-_H0­È	Ù\ØÊšY
-_OÛÜ[Û˜
-Kš›Ú[Š	ÉÊ_B™[˜Ý[Ûˆ™[™\Š
-^Âˆ	
-	Ý]IÊK^ÛÛ[I
-	ØÜ[X‰ÊK^ÛÛ[]X‚ˆØÝ[Y[œ]Y\žTÙ[XÝÜ[
-	Û˜]ˆ]Û‰ÊK™›Ü‘XXÚ
-OžØ‹˜Û\ÜÓ\ÝÙÙÛJ	ØXÝ]™IË‹™]\Ù]XOO]XŠNØ‹œÙ]]šX]J	Ø\šXKXÝ\œ™[	Ë‹™]\Ù]XOO]XÉÜYÙIÎ‰Ù˜[ÙIÊ_JBˆ	
-	Ù[[Ñ›YÉÊKšY[[[ÙHOOIÙ[[ÉÂˆ	
-	ÝšY]ÉÊKš[›™\’SJÒ[œÜXÝ[ÛŽš[œÜXÝ[Û‹\™Ø\™NšË[Ûš]ÜŽ›[Ûš]Ü•šY]Ë[™[ÜžNš[™[Ü‹™\ÜÎœ™\ÜšY]ßVÝX—JJ
-BˆYŠØØ[›š[™ÊYØÝ[Y[œ]Y\žTÙ[XÝÜ[
-	ÖÙ]KXXÝHœØØ[ˆ—KÙ]KXXÝHš[ˆ—IÊK™›Ü‘XXÚ
-O˜‹™\ØX›Y]YJBˆYŠXOOIÓ[Ûš]Ü‰ÊYÜ˜\
-
-BŸB™[˜Ý[ÛˆÜÝŠ›ÝÜÊ^Ü™]\›ˆ	×Q‘Q‘‰ÊÜ›ÝÜË›X\
-›ÝÏOœ›ÝË›X\
-OžÛ]ÏTÝš[™ÊÏÉÉÊNÚYŠ×–××J–ÏJÐWKË\Ý
-ÊJ\ÏH‰ÈŠÜÎÜ™]\›ˆ	È‰ÊÜËœ™\XÙP[
-	È‰Ë	Èˆ‰ÊJÉÈ‰ßJKš›Ú[Š	Ë	ÊJKš›Ú[Š	×—‰Ê_B™[˜Ý[ÛˆÝÛ›ØY
-˜[YK]K\J^ØÛÛœÝ\›UT“˜Ü™X]SØš™XÝT“
-™]È›ØŠÙ]WKÝ\_JJKOYØÝ[Y[˜Ü™X]Q[[Y[
-	ØIÊNØKš™Y]\›ØK™ÝÛ›ØY[˜[YNØK˜ÛXÚÊ
-NÜÙ][Y[Ý]
-
-
-OO•T“œ™]›ÚÙSØš™XÝT“
-\›
-KŒ
-_B™ØÝ[Y[˜Y]™[\Ý[™\Š	ØÛXÚÉË\Þ[˜ÈOOžÂˆÛÛœÝYK\™Ù]˜ÛÜÙ\Ý
-	Ø]Û‰ÊNÚYŠ]
-\™]\›‚ˆYŠ™]\Ù]XŠ^ÚYŠXOOIÓ[Ûš]Ü‰Ê^ÜÙ\]Y[˜ÙJÊÎÛ[Ûš]ÜY˜[ÙNØÛX\•[Y[Ý]
-[Y\Š_]X]™]\Ù]XŽÜ™[™\Š
-NÜ™]\›ŸBˆÛÛœÝO]™]\Ù]˜XÝˆYŠšYOOIÜ™Yœ™\Ú	Ê^Ø]ØZ]\ØÛÝ™\Š
-NÜ™]\›ŸBˆYŠOOOIÜØØ[‰ßOOOIÚ[‰Ê^Ø]ØZ]ØØ[ŠOOOIÚ[‰ÏÉÚ[™[ÜžIÎ‰Ú[œÜXÝ	ÊNÜ™]\›ŸBˆYŠOËœÝ\ÕÚ]
-	ÚÉÊJ^Û]OS[X™\ŠKœÛXÙJŠJK›ÝOI
-	Û›ÝIÊÚJK˜[YKš[J
-NÚYŠ[›ÝJ^ÜØ^J	Ñ[\ˆHØœÙ\™Y™Z]š[Üˆš\œÝ‰ÊNÜ™]\›Ÿ[ØœÙ\˜][ÛœÖÓØš™XÝšÙ^\Ê\™Ø\™JVÚWWO^Û›ÝK™\Ý[‰
-	ÛÝ]	ÊÚJK˜[Y_NÜØ^J	ÓØœÙ\˜][Ûˆ™XÛÜ™Y›Üˆ\È[œÜXÝ[Û‹‰ÊNÜ™[™\Š
-NÜ™]\›ŸBˆYŠOOOIÛ[Ûš]Ü‰Ê^ÜÙ\]Y[˜ÙJÊÎÛ[Ûš]ÜH[[Ûš]ÜŽØÛX\•[Y[Ý]
-[Y\ŠNÚYŠ[Ûš]ÜŠ]XÚÊ
-NÜ™[™\Š
-NÜ™]\›ŸBˆYŠOOOIÛY]šXÜÉÊ^ØÛÛœÝÛÛÏVÉÝ[YIË	ÐÔH\ÞH
-	JIË	ÓY[[ÜžH\ÙY
-	JIË	Ð˜]\žH
-0¬ÊI×NÙÝÛ›ØY
-[ÙJÉË\Ø[\\Ë˜ÜÝ‰ËÜÝŠØÛÛË‹‹œØ[\\Ë›X\
-ÏO˜ÛÛË›X\
-ÏOœÖÚ×JJWJK	Ý^ØÜÝ‰ÊNÜ™]\›ŸBˆYŠXˆOOIÔ™\ÜÉÊ\™]\›‚ˆž^ÂˆÛÛœÝ[\™\ÜÊ
-KX[™š[™
-OžšYOO\Ù[XÝY™\Ü
-BˆYŠOOOIÜØ]™IÉ‰œÛ˜\
-^ÂˆÛÛœÝ›ÝÜÏVË‹‹œÛ˜\˜ÚXÚÜË‹‹˜ÚXÚÜÊ
-WKÛ™O\›ÝÜË™š[\ŠO–ÉÔ\ÜÙY	Ë	ÕØ\›š[™ÉË	Ñ˜Z[Y	×Kš[˜ÛY\Êœ™\Ý[
-JK›[™ÝˆÛÛœÝ™XÛÜ™^ÚYŠ[ÙOOOIÙ[[ÉÏÉÔÒSKIÎ‰Ñ‹IÊJØÜž\Ëœ˜[™ÛUURQ
-
-KœÛXÙJLŠKÚ[N›[ÙOOOIÙ[[ÉË[YN›™]È]J
-KÒTÓÔÝš[™Ê
-KØ[\U[YNœÛ˜\[YK[Ù[™]šXÙJ
-K›[Ù[[™›ÎœÛ˜\š[™›Ë™XY[™ÜÎœÛ˜\œ™XY[™Ë›ØŽžË‹‹š›ØŸKÚXÚÜÎœ›ÝÜËÛÝ™\˜YÙN™Û™JÉÈÈ	ÊÜ›ÝÜË›[™Ý
-ÉÈÛÛ˜Û\Ú]™HÚXÚÜÉßBˆØØ[ÝÜ˜YÙKœÙ]][JÙ^J
-K”ÓÓ‹œÝš[™ÚYžJÜ™XÛÜ™‹‹˜[JJNÜÙ[XÝY™\Ü\™XÛÜ™šYØÛÛ\\™T™\ÜIÉÎÜØ^J	Ô™\ÜØ]™YÛˆ\ÈÛÜšÜÝ][Û‹‰ÊNÜ™[™\Š
-BˆY[ÙHYŠOOOIØÛX\‰É‰˜ÛÛ™š\›J	Ñ[]H]™\žHØ]™Y™\Ü[ˆ\ÈÛÜšÜÜXÙOÉÊJ^ÛØØ[ÝÜ˜YÙKœ™[[Ý™R][JÙ^J
-JNÜÙ[XÝY™\ÜXÛÛ\\™T™\ÜIÉÎÜ™[™\Š
-_Bˆ[ÙHYŠ‰‰˜OOOIÜš[	Ê^É
-	Üš[Ý]	ÊKš[›™\’S\™\Ü[
-ŠNÝÚ[™ÝËœš[
-
-_Bˆ[ÙHYŠ‰‰˜OOOIÚœÛÛ‰ÊYÝÛ›ØY
-‹šY
-ÉËšœÛÛ‰Ë”ÓÓ‹œÝš[™ÚYžJ‹[ŠK	Ø\XØ][Û‹ÚœÛÛ‰ÊBˆ[ÙHYŠ‰‰˜OOOIØÜÝ‰ÊYÝÛ›ØY
-‹šY
-ÉË˜ÜÝ‰ËÜÝŠÖÉÔ™\Ü	Ë	Ñ]šXÙIË	Õ\Ý	Ë	Ô™\Ý[	Ë	Ñ]šY[˜ÙIË	ÓY]Ù	Ë	Ó™^Ý\	×K‹‹œ‹˜ÚXÚÜË›X\
-ÏO–Ü‹šY‹›[Ù[Ë›˜[YKËœ™\Ý[Ë™]šY[˜ÙKË›Y]ÙË˜XÝ[Û—JWJK	Ý^ØÜÝ‰ÊBˆ[ÙHYŠ‰‰˜OOOIÚ[	ÊYÝÛ›ØY
-‹šY
-ÉËš[	Ë	ÏYØÝ\H[[[™ÏH™[ˆY]HÚ\œÙ]H]‹N]O‘šY[™[˜Ú™\ÜÝ]OXZ[‰ÊÜ™\Ü[
-ŠJÉÏÛXZ[Ú[‰Ë	Ý^Ú[	ÊBˆXØ]Ú
-\œŠ^ÜØ^J	Ô™\ÜÜ\˜][Ûˆ˜Z[Yˆ	ÊÙ\œ‹›Y\ÜØYÙJ_BŸJB™ØÝ[Y[˜Y]™[\Ý[™\Š	Ú[œ]	ËOOžÚYŠK\™Ù]™]\Ù]™šY[
-Z›Ø–ÙK\™Ù]™]\Ù]™šY[OYK\™Ù]˜[Y_JB™ØÝ[Y[˜Y]™[\Ý[™\Š	ØÚ[™ÙIË\Þ[˜ÈOOžÂˆÝÚ]Ú
-K\™Ù]šY
-^ÂˆØ\ÙH	Û[ÙIÎœ™\Ù]
-
-NÛ[ÙOYK\™Ù]˜[YNÛ\ÝV×NÚYIÉÎÜÙ[XÝY™\ÜXÛÛ\\™T™\ÜIÉÎÜØ^J	ÉÊNÜ™[™\Š
-NØ]ØZ]\ØÛÝ™\Š
-NØœ™XZÂˆØ\ÙH	Ù]šXÙIÎ™]šXÙTÞ[˜ÊÊÎÜ™\Ù]
-
-NÚYYK\™Ù]˜[YNÜØ^J	ÉÊNÜ™[™\Š
-NÚYŠ[ÙOOOIÛ]™IÊX]ØZ]ØØ[Š	Ú[œÜXÝ	ÊNØœ™XZÂˆØ\ÙH	ÜÙ\šY\ÉÎœÙ\šY\ÏYK\™Ù]˜[YNÜ™[™\Š
-NØœ™XZÂˆØ\ÙH	Ú[\˜[	Îš[\˜[S[X™\ŠK\™Ù]˜[YJNØœ™XZÂˆØ\ÙH	ÜXÚÔ™\Ü	ÎœÙ[XÝY™\ÜYK\™Ù]˜[YNØÛÛ\\™T™\ÜIÉÎÜ™[™\Š
-NØœ™XZÂˆØ\ÙH	ØÛÛ\\™IÎ˜ÛÛ\\™T™\ÜYK\™Ù]˜[YNÜ™[™\Š
-NØœ™XZÂˆBŸJBšYŠØÝ[Y[™ØÝ[Y[[[Y[™]\Ù]\ØŠ]Ú[™ÝË˜Y]™[\Ý[™\Š	ÙšY[™[˜Ú]\Ø‹XÚ[™ÙIË
-
-OOžÚYŠ[ÙOOOIÛ]™IÊY\ØÛÝ™\Š
-_JBœ™[™\Š
-NÙ\ØÛÝ™\Š
-BœÙ][\˜[
-
-
-OOžÚYŠYØÝ[Y[™ØÝ[Y[[[Y[™]\Ù]\Ø‰‰ˆYØÝ[Y[šY[‰‰ˆ\ØØ[›š[™É‰›[ÙOOOIÛ]™IÊY\ØÛÝ™\ŠYJ_KLŒ
-B‚ƒBƒBƒBƒB
+const say=s=>{$('status').textContent=s}
+const badge=s=>`<span class="tag ${['Warning','Failed','Inconclusive'].includes(s)?'warn':''}">${esc(s)}</span>`
+const panel=(title,body)=>`<section class="panel"><h2>${esc(title)}</h2>${body}</section>`
+const table=(headers,rows)=>`<div class="scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const btn=(action,title,primary=false)=>`<button data-act="${action}" class="${primary?'primary':''}">${esc(title)}</button>`
+const key=()=>`fieldbench.reports.v1.${mode}`
+const reports=()=>JSON.parse(localStorage.getItem(key())||'[]')
+const device=()=>list.find(d=>d.id===id)
+const checks=()=>Object.entries(hardware).map(([name,method])=>({name,method,result:observations[name]?.result||'Not Tested',evidence:observations[name]?.note||'-',confidence:observations[name]?'Technician observation':'Unavailable',severity:observations[name]?.result==='Failed'?'Review':'-',action:observations[name]?.result==='Failed'?'Reproduce the finding with a known-good reference.':'-'}))
+const showChecks=rows=>table(['Test','Result','Evidence / next step'],rows.map(r=>[`${esc(r.name)}<br><small>${esc(r.method)}</small>`,badge(r.result),`${esc(r.evidence)}<br><small>${esc(r.action)}</small>`]))
+async function api(path){
+ if(document.documentElement.dataset.usb)return window.fieldbenchUsb ? window.fieldbenchUsb(path) : {devices:[]}
+ const r=await fetch('/api/'+path,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(90000)})
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data
+}
+function reset(){
+ epoch++;clearTimeout(timer);monitor=false;scanning=false;snap=null;inventory=null;observations={};samples=[];job={};step=0
+}
+async function discover(quiet=false){
+ const version=++deviceSync,current=mode
+ try{
+ const next=mode==='demo'?demoDevices:(await api('devices')).devices
+ if(version!==deviceSync||current!==mode)return
+ const previous=device(), choice=next.find(d=>d.id===id)||next.find(d=>d.state==='device')||next[0]
+ if(id!==(choice?.id||'')||previous?.state!==choice?.state){reset();say('')}
+ list=next;id=choice?.id||''
+ $('device').innerHTML=list.length?list.map(d=>`<option value="${esc(d.id)}">${esc(d.model)} ï¿½ ${esc(d.state==='device'?'Ready':d.state)}</option>`).join(''):'<option>No device</option>'
+ $('device').value=id
+ if(!quiet||!id||device()?.state!=='device')say(!id?(document.documentElement.dataset.usb?'Enable USB debugging, then select Connect Android.':'Waiting for a handset. Connect a USB data cable, enable USB debugging, and unlock the phone.'):device().state==='unauthorized'?'Unlock the handset and accept the USB debugging prompt.':device().state!=='device'?'Device is '+device().state+'. Reconnect it and check the debugging prompt.':'')
+ if(!quiet||previous?.id!==id||previous?.state!==choice?.state)render()
+ if(mode==='live'&&ready()&&!snap)await scan('inspect')
+ }catch(e){if(version!==deviceSync||current!==mode)return;if(id)reset();list=[];id='';$('device').innerHTML='<option>Unavailable</option>';say(e.message);render()}
+}
+function ready(){return device()?.state==='device'}
+async function scan(kind){
+ if(!ready()||scanning)return
+ const version=epoch,which=id;scanning=true;say('Reading '+device().model+'.');render()
+ try{
+ const data=mode==='demo'?sample(id,step++):await api(id+'/'+kind)
+ if(version!==epoch||id!==which)return
+ if(kind==='inventory')inventory=data.raw;else snap=data
+ const missed=Object.keys(data.errors)
+ say(missed.length?'Some probes were unavailable: '+missed.join(', '):'Reading completed at '+new Date(data.time).toLocaleTimeString())
+ }catch(e){if(version===epoch)say(e.message)}
+ finally{if(version===epoch){scanning=false;render()}}
+}
+function inspection(){
+ const h=`<section class="panel hero"><p class="eyebrow">${mode==='demo'?'SIMULATED DEVICE':'DEVICE CONNECTION'}</p><h2>${esc(device()?.model||'Connect a handset')}</h2><p>${ready()?'Read battery telemetry, memory, storage and build information.':'Connect through the local Android Debug Bridge, or select Simulation to explore a sample repair job.'}</p>${ready()?btn('scan',scanning?'Reading.':'Run inspection',true):''}</section>`
+ if(!snap && mode==='demo')return h+panel('Inspection profiles',table(['Handset','Sample condition'],[['Pixel 7','Routine inspection with normal readings'],['Workshop handset','Elevated battery temperature and low free storage']]))+panel('Inspect a connected handset',document.documentElement.dataset.hosted?'Download and extract the desktop kit, then follow the setup instructions in README.md to inspect a phone over ADB. <p><a href="/Fieldbench-desktop.zip" download>Download desktop kit</a></p>':'Follow the setup instructions in README.md and start the local launcher to inspect an authorized handset.')
+ if(!snap && document.documentElement.dataset.usb)return h+panel('USB setup','<ol><li>Use Chrome or Edge and plug in your Android phone with a USB data cable.</li><li>Enable USB debugging and choose Connect Android.</li><li>Approve debugging on your phone. Fieldbench will run the inspection automatically.</li></ol>')
+ if(!snap)return h+panel('Connection guide','<ol><li>Install Android SDK Platform Tools and enable USB debugging on the handset.</li><li>Use a data-capable cable and accept the computer fingerprint on the unlocked phone.</li><li>On Windows, verify the Android ADB interface driver in Device Manager. For wireless debugging, pair and connect using Platform Tools first.</li></ol>')
+ const r=snap.reading
+ return h+`<div class="metrics">${[['BATTERY',r.level,'%'],['TEMPERATURE',r.temperature,' ï¿½C'],['VOLTAGE',r.voltage,' V'],['FREE STORAGE',r.freePercent,'%']].map(([k,v,u])=>`<div class="metric"><small>${k}</small><strong>${v==null?'-':esc(v)+u}</strong></div>`).join('')}</div>`+panel('Diagnostic findings',showChecks(snap.checks))+panel('Device information',table(['Property','Reported value'],Object.entries({...snap.info,'Charging state':r.charge,'Power source':r.source,'Battery technology':r.technology}).map(([k,v])=>[esc(k),esc(v)]))+`<details><summary>Probe evidence</summary><pre>${esc(Object.entries(snap.raw).map(([k,v])=>k+'\n'+v).join('\n\n'))}</pre></details>`)
+}
+function hw(){
+ if(!ready())return panel('Hardware checks','Select an authorized handset to record an inspection.')
+ return panel('Guided handset tests','<p>Perform each check on the selected handset. Enter the observation before recording a result.</p>'+Object.entries(hardware).map(([name,method],i)=>`<details><summary>${esc(name)} ï¿½ ${esc(observations[name]?.result||'Not Tested')}</summary><p>${esc(method)}</p><label>Observation <input id="note${i}" maxlength="400" value="${esc(observations[name]?.note||'')}"></label> <select aria-label="Result" id="out${i}">${['Passed','Failed','Inconclusive','Not Supported'].map(s=>`<option ${s===observations[name]?.result?'selected':''}>${s}</option>`).join('')}</select> ${btn('hw'+i,'Record')}</details>`).join(''))
+}
+async function tick(){
+ if(!monitor)return
+ const v=epoch,seq=sequence
+ try{
+ const s=mode==='demo'?sample(id,step++):await api(id+'/monitor')
+ if(v!==epoch||seq!==sequence||!monitor)return
+ const prev=samples.at(-1)?.ticks,ticks=s.cpu,dt=prev&&ticks?ticks.total-prev.total:0
+ samples.push({time:s.time,ticks,'CPU busy (%)':dt>0?Math.max(0,Math.min(100,Math.round(100*(1-(ticks.idle-prev.idle)/dt)))):null,'Memory used (%)':s.reading.availablePercent==null?null:100-s.reading.availablePercent,'Battery (ï¿½C)':s.reading.temperature})
+ if(samples.length>120)samples.shift();say('')
+ }catch(e){if(v===epoch&&seq===sequence){say(e.message);monitor=false}}
+ if(v===epoch&&seq===sequence){if(tab==='Monitor')render();if(monitor)timer=setTimeout(tick,interval*1000)}
+}
+function monitorView(){
+ return panel('Performance history',`<div class="controls"><label>Metric <select id="series">${['Memory used (%)','CPU busy (%)','Battery (ï¿½C)'].map(s=>`<option ${s===series?'selected':''}>${s}</option>`).join('')}</select></label><label>Interval <select id="interval">${[3,5,10,30].map(s=>`<option value="${s}" ${s===interval?'selected':''}>${s} s</option>`).join('')}</select></label>${ready()?btn('monitor',monitor?'Pause monitoring':'Start monitoring',true):''}</div><canvas id="graph" aria-label="History of selected metric"></canvas><p>${samples.length} samples ï¿½ ${esc(series)} ï¿½ Latest ${esc(samples.at(-1)?.[series]??'unavailable')}</p>${samples.length?btn('metrics','Export samples (CSV)'):''}`)
+}
+function graph(){
+ const c=$('graph');if(!c)return
+ c.width=Math.max(280,Math.round(c.getBoundingClientRect().width));c.height=190
+ const g=c.getContext('2d'),points=samples.map(s=>s[series]),lo=Math.min(0,...points.filter(Number.isFinite)),hi=Math.max(series.includes('%')?100:50,...points.filter(Number.isFinite))
+ const y=n=>160-(n-lo)/(hi-lo)*135
+ g.font='12px system-ui';for(let i=0;i<=4;i++){let n=lo+(hi-lo)*i/4;g.fillStyle='#50685d';g.fillText(String(Math.round(n)),2,y(n));g.strokeStyle='#dae3db';g.beginPath();g.moveTo(34,y(n));g.lineTo(c.width,y(n));g.stroke()}
+ g.strokeStyle='#12765e';g.fillStyle=g.strokeStyle;g.lineWidth=2;let last=null
+ points.forEach((n,i)=>{if(n==null){last=null;return}const x=36+i*(c.width-42)/Math.max(points.length-1,1);if(last){g.beginPath();g.moveTo(...last);g.lineTo(x,y(n));g.stroke()}g.fillRect(x-2,y(n)-2,4,4);last=[x,y(n)]})
+}
+function inventor(){
+ return panel('Installed software and features',`<p>Read package names and declared hardware features from the package manager. Feature declarations indicate availability only.</p>${ready()?btn('inv','Read inventory',true):''}`+(inventory?['apps','systemApps','features'].map(k=>`<details><summary>${esc({apps:'User packages',systemApps:'System packages',features:'Declared features'}[k])}</summary><pre>${esc(inventory[k]??'Unavailable')}</pre></details>`).join(''):''))
+}
+const formFields=['Business','Job card','Technician','Customer','Inspection stage','Reported problem','Remarks']
+function reportHtml(r){
+ return `<h2>${esc(r.job.Business||'Fieldbench')} ï¿½ Diagnostic report</h2><p>${r.sim?'SIMULATED INSPECTION ï¿½ ':''}${esc(r.id)} ï¿½ ${esc(new Date(r.time).toLocaleString())}</p>${table(['Device','Android','Verified coverage'],[[esc(r.model),esc(r.info.Android),esc(r.coverage)]])}<p>${formFields.filter(f=>r.job[f]).map(f=>`<b>${esc(f)}</b> ${esc(r.job[f])}`).join('<br>')}</p>${showChecks(r.checks)}<p>Technician signature ____________________</p>`
+}
+function reportView(){
+ const all=reports(),r=all.find(x=>x.id===selectedReport),comp=all.find(x=>x.id===compareReport)
+ let out=panel('Inspection record',`<p>${snap?'Save the current readings and guided observations as a dated report.':'Run an inspection to begin a new report.'}</p>`+(snap?`<div class="grid form">${formFields.map(f=>`<label>${esc(f)}<input data-field="${esc(f)}" maxlength="300" value="${esc(job[f]||'')}"></label>`).join('')}</div>${btn('save','Save report',true)}`:''))
+ out+=panel('Saved reports',all.length?`<label>Report <select id="pickReport"><option value="">Select report</option>${options(all,selectedReport)}</select></label> ${btn('clear','Delete report history')}`:'No saved reports in this workspace.')
+ if(r){out+=panel('Report preview',reportHtml(r)+btn('print','Print / save PDF')+btn('json','JSON')+btn('csv','CSV')+btn('html','HTML'))
+ out+=panel('Compare inspections',`<label>Compare with <select id="compare"><option value="">Select another report</option>${options(all.filter(x=>x.id!==r.id),compareReport)}</select></label>`+(comp?table(['Test',esc(comp.id),esc(r.id)],r.checks.map(t=>{const p=comp.checks.find(x=>x.name===t.name);return [esc(t.name),badge(p?.result||'Not Tested')+' '+esc(p?.evidence),badge(t.result)+' '+esc(t.evidence)]})):''))}
+ return out
+}
+function options(all,sel){return all.map(x=>`<option value="${esc(x.id)}" ${sel===x.id?'selected':''}>${esc(x.job['Job card']||x.model)} ï¿½ ${esc(x.id)}</option>`).join('')}
+function render(){
+ $('title').textContent=$('crumb').textContent=tab
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')})
+ $('demoFlag').hidden=mode!=='demo'
+ $('view').innerHTML=({Inspection:inspection,Guide:guide,Hardware:hw,Monitor:monitorView,Inventory:inventor,Reports:reportView}[tab])()
+ if(scanning)document.querySelectorAll('[data-act="scan"],[data-act="inv"]').forEach(b=>b.disabled=true)
+ if(tab==='Monitor')graph()
+}
+function csv(rows){return '\uFEFF'+rows.map(row=>row.map(x=>{let s=String(x??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return
+ if(t.dataset.tab){if(tab==='Monitor'){sequence++;monitor=false;clearTimeout(timer)}tab=t.dataset.tab;render();return}
+ const a=t.dataset.act
+ if(a==='guide-start'){tab='Inspection';render();return}
+ if(t.id==='refresh'){await discover();return}
+ if(a==='scan'||a==='inv'){await scan(a==='inv'?'inventory':'inspect');return}
+ if(a?.startsWith('hw')){let i=Number(a.slice(2)),note=$('note'+i).value.trim();if(!note){say('Enter the observed behavior first.');return}observations[Object.keys(hardware)[i]]={note,result:$('out'+i).value};say('Observation recorded for this inspection.');render();return}
+ if(a==='monitor'){sequence++;monitor=!monitor;clearTimeout(timer);if(monitor)tick();render();return}
+ if(a==='metrics'){const cols=['time','CPU busy (%)','Memory used (%)','Battery (ï¿½C)'];download(mode+'-samples.csv',csv([cols,...samples.map(s=>cols.map(k=>s[k]))]),'text/csv');return}
+ if(tab!=='Reports')return
+ try{
+ const all=reports(),r=all.find(x=>x.id===selectedReport)
+ if(a==='save'&&snap){
+ const rows=[...snap.checks,...checks()],done=rows.filter(x=>['Passed','Warning','Failed'].includes(x.result)).length
+ const record={id:(mode==='demo'?'SIM-':'FB-')+crypto.randomUUID().slice(0,12),sim:mode==='demo',time:new Date().toISOString(),sampleTime:snap.time,model:device().model,info:snap.info,readings:snap.reading,job:{...job},checks:rows,coverage:done+' / '+rows.length+' conclusive checks'}
+ localStorage.setItem(key(),JSON.stringify([record,...all]));selectedReport=record.id;compareReport='';say('Report saved on this workstation.');render()
+ }else if(a==='clear'&&confirm('Delete every saved report in this workspace?')){localStorage.removeItem(key());selectedReport=compareReport='';render()}
+ else if(r&&a==='print'){$('printout').innerHTML=reportHtml(r);window.print()}
+ else if(r&&a==='json')download(r.id+'.json',JSON.stringify(r,null,2),'application/json')
+ else if(r&&a==='csv')download(r.id+'.csv',csv([['Report','Device','Test','Result','Evidence','Method','Next step'],...r.checks.map(c=>[r.id,r.model,c.name,c.result,c.evidence,c.method,c.action])]),'text/csv')
+ else if(r&&a==='html')download(r.id+'.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>Fieldbench report</title><main>'+reportHtml(r)+'</main></html>','text/html')
+ }catch(err){say('Report operation failed: '+err.message)}
+})
+document.addEventListener('input',e=>{if(e.target.dataset.field)job[e.target.dataset.field]=e.target.value})
+document.addEventListener('change',async e=>{
+ switch(e.target.id){
+ case 'mode':reset();mode=e.target.value;list=[];id='';selectedReport=compareReport='';say('');render();await discover();break
+ case 'device':deviceSync++;reset();id=e.target.value;say('');render();if(mode==='live')await scan('inspect');break
+ case 'series':series=e.target.value;render();break
+ case 'interval':interval=Number(e.target.value);break
+ case 'pickReport':selectedReport=e.target.value;compareReport='';render();break
+ case 'compare':compareReport=e.target.value;render();break
+ }
+})
+if(document.documentElement.dataset.usb)window.addEventListener('fieldbench-usb-change',()=>{if(mode==='live')discover()})
+render();discover()
+setInterval(()=>{if(!document.documentElement.dataset.usb&&!document.hidden&&!scanning&&mode==='live')discover(true)},12000)

@@ -1,13 +1,18 @@
 import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises'
 const root = name => new URL(name, import.meta.url)
+const siteText = text => text.replace(/\r\n/g, '\n').trimEnd() + '\n'
 await mkdir(root('dist/'), {recursive:true})
 const html = await readFile(root('web/index.html'),'utf8')
-await writeFile(root('dist/index.html'), html
+await writeFile(root('dist/index.html'), siteText(html
  .replace('<html lang', '<html data-usb="true" lang')
  .replace('Local workstation</div>', 'USB diagnostics</div>')
  .replace('<button id="refresh"', '<button class="primary" id="usb" disabled>Connect Android</button><button id="refresh"')
- .replace('</body>', '<script type="module">import("/usb.mjs").catch(() => { document.getElementById("status").textContent = "The USB driver could not load. Check your internet connection and reload."; });</script></body>'))
-for (const name of ['app.mjs','demo.mjs','guide.mjs','style.css','usb.mjs']) await copyFile(root('web/'+name),root('dist/'+name))
+ .replace('<div id="view">', '<section id="usb-diagnostics" class="panel"><p id="usb-status" role="status"></p><details id="usb-details" hidden><summary>USB connection log</summary><ol id="usb-log"></ol></details><p>If browser USB fails, use the local Fieldbench app with Android Platform Tools. Close this tab before starting the local app so it can claim the USB interface.</p></section><div id="view">')
+ .replace('</body>', '<script type="module">import("/usb.mjs").catch(() => { document.getElementById("usb-status").textContent = "The USB driver could not load. Check your internet connection and reload."; });</script></body>')))
+for (const name of ['app.mjs','guide.mjs','style.css','usb.mjs']) {
+ await writeFile(root('dist/'+name), siteText(await readFile(root('web/'+name), 'utf8')))
+}
+await copyFile(root('web/demo.mjs'),root('dist/demo.mjs'))
 await copyFile(root('engine.mjs'),root('dist/engine.mjs'))
 
 

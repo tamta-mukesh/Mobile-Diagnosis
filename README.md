@@ -20,6 +20,10 @@ Under **Job reports**, enter a job number, inspection stage and technician obser
 
 ## Connection troubleshooting
 
+On the hosted USB site, open **USB connection log** to see whether the browser claimed the interface, the phone sent an ADB challenge, and the browser tried a saved key or sent its public key. USB setup allows 8 seconds and authentication allows 30 seconds. After a successful cleanup, choose **Connect Android** again to retry.
+
+For the native ADB fallback, close the hosted tab to release USB, then start **Start-Fieldbench.cmd**. Open the private session link from the launcher and choose the authorized handset. The hosted page and the local workstation app have separate browser storage and authorization keys.
+
 | Symptom | Action |
 | --- | --- |
 | ADB executable missing | Verify the Platform Tools installation and ADB_PATH. Restart the launcher after changing PATH. |

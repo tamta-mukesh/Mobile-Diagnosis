@@ -14,7 +14,7 @@ export function parseDevices(output,key) {
     return [{serial:m[1],id:createHmac('sha256',key).update(m[1]).digest('hex').slice(0,20),state:m[2],model:m[3].match(/model:(\S+)/)?.[1].replaceAll('_',' ')||'Android device'}]
   })
 }
-const files={'/':'index.html','/app.mjs':'app.mjs','/style.css':'style.css','/demo.mjs':'demo.mjs','/engine.mjs':'../engine.mjs'}
+const files={'/':'index.html','/app.mjs':'app.mjs','/style.css':'style.css','/demo.mjs':'demo.mjs','/guide.mjs':'guide.mjs','/engine.mjs':'../engine.mjs'}
 export function createService(adb=execAdb) {
   const token=randomBytes(32).toString('hex')
   const inventory=async()=>parseDevices(await adb(['devices','-l']),token)
