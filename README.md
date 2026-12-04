@@ -52,6 +52,8 @@ The four automated checks screen reported battery level, battery temperature, fr
 
 ## Development and API
 
+To build the hosted USB site, run `pnpm install --frozen-lockfile --ignore-scripts`, then `pnpm build`. This bundles the pinned WebADB packages together so the browser loads one copy of their shared packet-stream code. The native launcher and offline demo have no package-install step.
+
 - **server.mjs** serves the interface and runs fixed, device-specific ADB probes using argument arrays. Each probe has an output bound and timeout. Requests for a busy device return HTTP 429.
 - **engine.mjs** defines the probe catalog, permitted properties, telemetry parsing and diagnostic rules.
 - **web/app.mjs** owns session state, manual observations, monitoring and report exports. **web/demo.mjs** supplies the isolated fixture profiles.

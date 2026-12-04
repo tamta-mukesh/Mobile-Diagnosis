@@ -1,6 +1,4 @@
-import { Adb, AdbAuthType, AdbDaemonTransport, ADB_DEFAULT_AUTHENTICATORS } from 'https://esm.sh/@yume-chan/adb@2.6.4'
-import { AdbDaemonWebUsbDeviceManager } from 'https://esm.sh/@yume-chan/adb-daemon-webusb@2.3.2?deps=@yume-chan/adb@2.6.4'
-import CredentialStore from 'https://esm.sh/@yume-chan/adb-credential-web@2.1.0'
+import { Adb, AdbAuthType, AdbDaemonTransport, ADB_DEFAULT_AUTHENTICATORS, AdbDaemonWebUsbDeviceManager, CredentialStore } from './usb-driver.mjs'
 import { analyze, cpuTicks, probes } from './engine.mjs'
 
 const connect = document.getElementById('usb')
