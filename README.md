@@ -12,6 +12,8 @@ Fieldbench is a local Android inspection workbench for a technician and an autho
 
 On macOS and Linux, run `node server.mjs --open` in the extracted directory. There are no npm packages to install. The server listens on 127.0.0.1, port 8765. PORT changes the web port. ADB_SERVER_PORT changes the local ADB server port, which defaults to 5037. Use the same web port and browser profile to reopen saved reports.
 
+The Windows launcher checks for Node.js beside the launcher, in the standard installation folder, and on PATH. If you already have a portable copy elsewhere, set `FIELDBENCH_NODE` to the full path of its `node.exe` before running the launcher.
+
 ## Use at the bench
 
 Select the handset, run an inspection and read the evidence beside each finding. Under **Hardware checks**, perform the named task on the handset and record what you observed. **Live monitor** periodically samples the selected metric and retains up to 120 samples in memory. **Software inventory** lists packages and declared features on request.
@@ -19,6 +21,10 @@ Select the handset, run an inspection and read the evidence beside each finding.
 Under **Job reports**, enter a job number, inspection stage and technician observations. Save before switching devices, refreshing the page or disconnecting. Capture a second report after repair, then compare the two from the report preview. Print to A4 or choose your browser's Save as PDF destination. CSV, JSON and HTML exports are available from a saved report.
 
 ## Connection troubleshooting
+
+On the hosted USB site, open **USB connection log** to see whether the browser claimed the interface, the phone sent an ADB challenge, and the browser tried a saved key or sent its public key. USB setup allows 8 seconds and authentication allows 30 seconds. After a successful cleanup, choose **Connect Android** again to retry.
+
+For the native ADB fallback, close the hosted tab to release USB, then start **Start-Fieldbench.cmd**. Open the private session link from the launcher and choose the authorized handset. The hosted page and the local workstation app have separate browser storage and authorization keys.
 
 | Symptom | Action |
 | --- | --- |
@@ -45,6 +51,8 @@ Official setup references: [Android Debug Bridge](https://developer.android.com/
 The four automated checks screen reported battery level, battery temperature, free space on /data and available memory. The temperature review band is below 0 °C or at least 45 °C. Storage and memory trigger review below 10% available. These thresholds prompt follow-up. A single sample cannot establish battery degradation, permanent memory pressure or a need for replacement. Coverage counts conclusive automated and manual results out of 16 checks. There is no aggregate device-health score.
 
 ## Development and API
+
+To build the hosted USB site, run `npm ci`, then `npm run build`. This bundles the pinned WebADB packages together so the browser loads one copy of their shared packet-stream code. The native launcher and offline demo have no package-install step.
 
 - **server.mjs** serves the interface and runs fixed, device-specific ADB probes using argument arrays. Each probe has an output bound and timeout. Requests for a busy device return HTTP 429.
 - **engine.mjs** defines the probe catalog, permitted properties, telemetry parsing and diagnostic rules.
