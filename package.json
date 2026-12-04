@@ -1,7 +1,6 @@
 {
   "name": "fieldbench",
   "private": true,
-  "packageManager": "pnpm@11.25.0",
   "engines": { "node": ">=22" },
   "scripts": { "build": "node build-site.mjs" },
   "devDependencies": {
