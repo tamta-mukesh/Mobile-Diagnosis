@@ -12,6 +12,12 @@ test('available zero differs from missing, boundaries remain explicit',()=>{
  assert.deepEqual(checks.map(r=>r.result),['Passed','Warning','Warning','Passed'])
 })
 test('CPU ticks exclude guest double counting',()=>{assert.deepEqual(cpuTicks('cpu  2 3 4 5 6 7 8 9 100 100'),{total:44,idle:11});assert.equal(cpuTicks('denied'),null)})
+test('storage accepts the Vivo data mount and excludes unrelated mount points',()=>{
+ const vivo='/dev/block/dm-3 53343704 42045688 11150560 80% /data/user/0'
+ assert.equal(analyze({storage:vivo}).reading.freePercent,21)
+ assert.equal(analyze({storage:'disk 100 92 8 92% /data\n'+vivo}).reading.freePercent,8)
+ assert.equal(analyze({storage:vivo.replace('/data/user/0','/data_other')}).reading.freePercent,null)
+})
 test('device parser preserves authorization and separates identical models',()=>{
  const rows=parseDevices('a device model:Pixel_7\nb unauthorized\nc offline\nd device model:Pixel_7','key')
  assert.equal(rows[0].model,'Pixel 7');assert.equal(new Set(rows.map(r=>r.id)).size,4);assert.equal(rows[2].state,'offline')

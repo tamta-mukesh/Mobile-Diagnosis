@@ -12,6 +12,8 @@ Fieldbench is a local Android inspection workbench for a technician and an autho
 
 On macOS and Linux, run `node server.mjs --open` in the extracted directory. There are no npm packages to install. The server listens on 127.0.0.1, port 8765. PORT changes the web port. ADB_SERVER_PORT changes the local ADB server port, which defaults to 5037. Use the same web port and browser profile to reopen saved reports.
 
+The Windows launcher checks for Node.js beside the launcher, in the standard installation folder, and on PATH. If you already have a portable copy elsewhere, set `FIELDBENCH_NODE` to the full path of its `node.exe` before running the launcher.
+
 ## Use at the bench
 
 Select the handset, run an inspection and read the evidence beside each finding. Under **Hardware checks**, perform the named task on the handset and record what you observed. **Live monitor** periodically samples the selected metric and retains up to 120 samples in memory. **Software inventory** lists packages and declared features on request.

@@ -47,7 +47,7 @@ async function discover(quiet=false){
  const previous=device(), choice=next.find(d=>d.id===id)||next.find(d=>d.state==='device')||next[0]
  if(id!==(choice?.id||'')||previous?.state!==choice?.state){reset();say('')}
  list=next;id=choice?.id||''
- $('device').innerHTML=list.length?list.map(d=>`<option value="${esc(d.id)}">${esc(d.model)} � ${esc(d.state==='device'?'Ready':d.state)}</option>`).join(''):'<option>No device</option>'
+ $('device').innerHTML=list.length?list.map(d=>`<option value="${esc(d.id)}">${esc(d.model)} — ${esc(d.state==='device'?'Ready':d.state)}</option>`).join(''):'<option>No device</option>'
  $('device').value=id
  if(!quiet||!id||device()?.state!=='device')say(!id?(document.documentElement.dataset.usb?'Enable USB debugging, then select Connect Android.':'Waiting for a handset. Connect a USB data cable, enable USB debugging, and unlock the phone.'):device().state==='unauthorized'?'Unlock the handset and accept the USB debugging prompt.':device().state!=='device'?'Device is '+device().state+'. Reconnect it and check the debugging prompt.':'')
  if(!quiet||previous?.id!==id||previous?.state!==choice?.state)render()
@@ -73,11 +73,11 @@ function inspection(){
  if(!snap && document.documentElement.dataset.usb)return h+panel('USB setup','<ol><li>Use Chrome or Edge and plug in your Android phone with a USB data cable.</li><li>Enable USB debugging and choose Connect Android.</li><li>Approve debugging on your phone. Fieldbench will run the inspection automatically.</li></ol>')
  if(!snap)return h+panel('Connection guide','<ol><li>Install Android SDK Platform Tools and enable USB debugging on the handset.</li><li>Use a data-capable cable and accept the computer fingerprint on the unlocked phone.</li><li>On Windows, verify the Android ADB interface driver in Device Manager. For wireless debugging, pair and connect using Platform Tools first.</li></ol>')
  const r=snap.reading
- return h+`<div class="metrics">${[['BATTERY',r.level,'%'],['TEMPERATURE',r.temperature,' �C'],['VOLTAGE',r.voltage,' V'],['FREE STORAGE',r.freePercent,'%']].map(([k,v,u])=>`<div class="metric"><small>${k}</small><strong>${v==null?'-':esc(v)+u}</strong></div>`).join('')}</div>`+panel('Diagnostic findings',showChecks(snap.checks))+panel('Device information',table(['Property','Reported value'],Object.entries({...snap.info,'Charging state':r.charge,'Power source':r.source,'Battery technology':r.technology}).map(([k,v])=>[esc(k),esc(v)]))+`<details><summary>Probe evidence</summary><pre>${esc(Object.entries(snap.raw).map(([k,v])=>k+'\n'+v).join('\n\n'))}</pre></details>`)
+ return h+`<div class="metrics">${[['BATTERY',r.level,'%'],['TEMPERATURE',r.temperature,' °C'],['VOLTAGE',r.voltage,' V'],['FREE STORAGE',r.freePercent,'%']].map(([k,v,u])=>`<div class="metric"><small>${k}</small><strong>${v==null?'-':esc(v)+u}</strong></div>`).join('')}</div>`+panel('Diagnostic findings',showChecks(snap.checks))+panel('Device information',table(['Property','Reported value'],Object.entries({...snap.info,'Charging state':r.charge,'Power source':r.source,'Battery technology':r.technology}).map(([k,v])=>[esc(k),esc(v)]))+`<details><summary>Probe evidence</summary><pre>${esc(Object.entries(snap.raw).map(([k,v])=>k+'\n'+v).join('\n\n'))}</pre></details>`)
 }
 function hw(){
  if(!ready())return panel('Hardware checks','Select an authorized handset to record an inspection.')
- return panel('Guided handset tests','<p>Perform each check on the selected handset. Enter the observation before recording a result.</p>'+Object.entries(hardware).map(([name,method],i)=>`<details><summary>${esc(name)} � ${esc(observations[name]?.result||'Not Tested')}</summary><p>${esc(method)}</p><label>Observation <input id="note${i}" maxlength="400" value="${esc(observations[name]?.note||'')}"></label> <select aria-label="Result" id="out${i}">${['Passed','Failed','Inconclusive','Not Supported'].map(s=>`<option ${s===observations[name]?.result?'selected':''}>${s}</option>`).join('')}</select> ${btn('hw'+i,'Record')}</details>`).join(''))
+ return panel('Guided handset tests','<p>Perform each check on the selected handset. Enter the observation before recording a result.</p>'+Object.entries(hardware).map(([name,method],i)=>`<details><summary>${esc(name)} — ${esc(observations[name]?.result||'Not Tested')}</summary><p>${esc(method)}</p><label>Observation <input id="note${i}" maxlength="400" value="${esc(observations[name]?.note||'')}"></label> <select aria-label="Result" id="out${i}">${['Passed','Failed','Inconclusive','Not Supported'].map(s=>`<option ${s===observations[name]?.result?'selected':''}>${s}</option>`).join('')}</select> ${btn('hw'+i,'Record')}</details>`).join(''))
 }
 async function tick(){
  if(!monitor)return
@@ -86,13 +86,13 @@ async function tick(){
  const s=mode==='demo'?sample(id,step++):await api(id+'/monitor')
  if(v!==epoch||seq!==sequence||!monitor)return
  const prev=samples.at(-1)?.ticks,ticks=s.cpu,dt=prev&&ticks?ticks.total-prev.total:0
- samples.push({time:s.time,ticks,'CPU busy (%)':dt>0?Math.max(0,Math.min(100,Math.round(100*(1-(ticks.idle-prev.idle)/dt)))):null,'Memory used (%)':s.reading.availablePercent==null?null:100-s.reading.availablePercent,'Battery (�C)':s.reading.temperature})
+ samples.push({time:s.time,ticks,'CPU busy (%)':dt>0?Math.max(0,Math.min(100,Math.round(100*(1-(ticks.idle-prev.idle)/dt)))):null,'Memory used (%)':s.reading.availablePercent==null?null:100-s.reading.availablePercent,'Battery (°C)':s.reading.temperature})
  if(samples.length>120)samples.shift();say('')
  }catch(e){if(v===epoch&&seq===sequence){say(e.message);monitor=false}}
  if(v===epoch&&seq===sequence){if(tab==='Monitor')render();if(monitor)timer=setTimeout(tick,interval*1000)}
 }
 function monitorView(){
- return panel('Performance history',`<div class="controls"><label>Metric <select id="series">${['Memory used (%)','CPU busy (%)','Battery (�C)'].map(s=>`<option ${s===series?'selected':''}>${s}</option>`).join('')}</select></label><label>Interval <select id="interval">${[3,5,10,30].map(s=>`<option value="${s}" ${s===interval?'selected':''}>${s} s</option>`).join('')}</select></label>${ready()?btn('monitor',monitor?'Pause monitoring':'Start monitoring',true):''}</div><canvas id="graph" aria-label="History of selected metric"></canvas><p>${samples.length} samples � ${esc(series)} � Latest ${esc(samples.at(-1)?.[series]??'unavailable')}</p>${samples.length?btn('metrics','Export samples (CSV)'):''}`)
+ return panel('Performance history',`<div class="controls"><label>Metric <select id="series">${['Memory used (%)','CPU busy (%)','Battery (°C)'].map(s=>`<option ${s===series?'selected':''}>${s}</option>`).join('')}</select></label><label>Interval <select id="interval">${[3,5,10,30].map(s=>`<option value="${s}" ${s===interval?'selected':''}>${s} s</option>`).join('')}</select></label>${ready()?btn('monitor',monitor?'Pause monitoring':'Start monitoring',true):''}</div><canvas id="graph" aria-label="History of selected metric"></canvas><p>${samples.length} samples — ${esc(series)} — Latest ${esc(samples.at(-1)?.[series]??'unavailable')}</p>${samples.length?btn('metrics','Export samples (CSV)'):''}`)
 }
 function graph(){
  const c=$('graph');if(!c)return
@@ -108,7 +108,7 @@ function inventor(){
 }
 const formFields=['Business','Job card','Technician','Customer','Inspection stage','Reported problem','Remarks']
 function reportHtml(r){
- return `<h2>${esc(r.job.Business||'Fieldbench')} � Diagnostic report</h2><p>${r.sim?'SIMULATED INSPECTION � ':''}${esc(r.id)} � ${esc(new Date(r.time).toLocaleString())}</p>${table(['Device','Android','Verified coverage'],[[esc(r.model),esc(r.info.Android),esc(r.coverage)]])}<p>${formFields.filter(f=>r.job[f]).map(f=>`<b>${esc(f)}</b> ${esc(r.job[f])}`).join('<br>')}</p>${showChecks(r.checks)}<p>Technician signature ____________________</p>`
+ return `<h2>${esc(r.job.Business||'Fieldbench')} — Diagnostic report</h2><p>${r.sim?'SIMULATED INSPECTION — ':''}${esc(r.id)} — ${esc(new Date(r.time).toLocaleString())}</p>${table(['Device','Android','Verified coverage'],[[esc(r.model),esc(r.info.Android),esc(r.coverage)]])}<p>${formFields.filter(f=>r.job[f]).map(f=>`<b>${esc(f)}</b> ${esc(r.job[f])}`).join('<br>')}</p>${showChecks(r.checks)}<p>Technician signature ____________________</p>`
 }
 function reportView(){
  const all=reports(),r=all.find(x=>x.id===selectedReport),comp=all.find(x=>x.id===compareReport)
@@ -118,7 +118,7 @@ function reportView(){
  out+=panel('Compare inspections',`<label>Compare with <select id="compare"><option value="">Select another report</option>${options(all.filter(x=>x.id!==r.id),compareReport)}</select></label>`+(comp?table(['Test',esc(comp.id),esc(r.id)],r.checks.map(t=>{const p=comp.checks.find(x=>x.name===t.name);return [esc(t.name),badge(p?.result||'Not Tested')+' '+esc(p?.evidence),badge(t.result)+' '+esc(t.evidence)]})):''))}
  return out
 }
-function options(all,sel){return all.map(x=>`<option value="${esc(x.id)}" ${sel===x.id?'selected':''}>${esc(x.job['Job card']||x.model)} � ${esc(x.id)}</option>`).join('')}
+function options(all,sel){return all.map(x=>`<option value="${esc(x.id)}" ${sel===x.id?'selected':''}>${esc(x.job['Job card']||x.model)} — ${esc(x.id)}</option>`).join('')}
 function render(){
  $('title').textContent=$('crumb').textContent=tab
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')})
@@ -138,7 +138,7 @@ document.addEventListener('click',async e=>{
  if(a==='scan'||a==='inv'){await scan(a==='inv'?'inventory':'inspect');return}
  if(a?.startsWith('hw')){let i=Number(a.slice(2)),note=$('note'+i).value.trim();if(!note){say('Enter the observed behavior first.');return}observations[Object.keys(hardware)[i]]={note,result:$('out'+i).value};say('Observation recorded for this inspection.');render();return}
  if(a==='monitor'){sequence++;monitor=!monitor;clearTimeout(timer);if(monitor)tick();render();return}
- if(a==='metrics'){const cols=['time','CPU busy (%)','Memory used (%)','Battery (�C)'];download(mode+'-samples.csv',csv([cols,...samples.map(s=>cols.map(k=>s[k]))]),'text/csv');return}
+ if(a==='metrics'){const cols=['time','CPU busy (%)','Memory used (%)','Battery (°C)'];download(mode+'-samples.csv',csv([cols,...samples.map(s=>cols.map(k=>s[k]))]),'text/csv');return}
  if(tab!=='Reports')return
  try{
  const all=reports(),r=all.find(x=>x.id===selectedReport)

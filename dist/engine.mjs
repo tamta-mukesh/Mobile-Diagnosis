@@ -20,7 +20,10 @@ export function analyze(raw) {
   const props=Object.fromEntries([...(raw.properties||'').matchAll(/^\[([^\]]+)\]: \[(.*)\]$/gm)].map(m=>[m[1],m[2]]))
   const info=Object.fromEntries(Object.entries(fields).map(([k,p])=>[k,props[p]||null]))
   const mem=k=>finite((raw.memory||'').match(new RegExp('^'+k+':\\s+(\\d+) kB','m'))?.[1])
-  const disk=(raw.storage||'').trim().split(/\r?\n/).findLast(l=>/\s\/data\s*$/.test(l))?.trim().split(/\s+/)
+  const diskRows=(raw.storage||'').trim().split(/\r?\n/)
+  // df is scoped to /data. Some Android builds report a child mount for it.
+  const diskRow=diskRows.findLast(l=>/\s\/data\s*$/.test(l))||diskRows.findLast(l=>/\s\/data\/\S+\s*$/.test(l))
+  const disk=diskRow?.trim().split(/\s+/)
   const percent=(a,b)=>a!==null&&b>0&&a>=0&&a<=b?Math.round(100*a/b):null
   const temp=finite(lines.temperature), volt=finite(lines.voltage)
   const reading={level:percent(finite(lines.level),finite(lines.scale)),temperature:temp===null?null:temp/10,
