@@ -1,9 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112d2c"><title>Fieldbench — Android diagnostics</title><link rel="stylesheet" href="/style.css"></head><body>
-<aside><div class="brand"><b class="mark">?</b> Fieldbench</div><div class="sub">Android diagnostics</div><nav aria-label="Workspace"><button data-tab="Inspection">Inspection</button><button data-tab="Guide">Beginner guide</button><button data-tab="Hardware">Hardware checks</button><button data-tab="Monitor">Live monitor</button><button data-tab="Inventory">Software inventory</button><button data-tab="Reports">Job reports</button></nav><div class="sidefoot">Local workstation</div></aside>
-<main><header><div>Workbench <span>/</span> <strong id="crumb">Inspection</strong></div><label>Workspace <select id="mode"><option value="live">Live devices</option><option value="demo">Simulation</option></select></label></header>
-<div id="demoFlag" hidden>SIMULATION — All readings and reports in this workspace are fictional.</div>
-<section class="heading"><div><p class="eyebrow">DEVICE WORKSPACE</p><h1 id="title">Inspection</h1></div><div class="controls"><select aria-label="Selected Android device" id="device"></select><button id="refresh" title="Refresh connected devices">Refresh</button></div></section>
-<p role="status" id="status"></p><div id="view"></div></main><div id="printout"></div><script type="module" src="/app.mjs"></script></body></html>
-
-
-
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#f7f7f8">
+ <title>Fieldbench Studio — Android diagnostics</title>
+ <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="landing">
+ <div class="landing-bar"><div class="landing-nav">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">F</span> Fieldbench <span class="edition">Studio</span></a>
+  <nav aria-label="Product"><a href="#product">Product</a><a href="#features">Features</a><a href="#workbench" data-act="open-guide">Documentation</a><a href="https://github.com/tamta-mukesh/Mobile-Diagnosis">GitHub</a></nav>
+  <button class="primary" data-act="open-studio">Launch Workbench <span aria-hidden="true">↗</span></button>
+ </div></div>
+ <div class="landing-grid" id="product">
+  <div class="landing-copy">
+   <p class="eyebrow">Android diagnostics workbench</p>
+   <h1>Understand technology.<br><span>Beyond the surface.</span></h1>
+   <p class="intro">Connect an Android phone, inspect its readings, and record the evidence behind your diagnosis.</p>
+   <div class="landing-actions"><button class="primary" data-act="open-studio">Launch Workbench ↗</button><a class="button-link" href="#anatomy">Explore Anatomy ↓</a></div>
+   <button class="text-button" data-act="open-practice">Practice Mode →</button>
+  </div>
+  <figure id="anatomy">
+   <div class="anatomy-stage"><div class="anatomy-label"><span>◈ Hardware study</span><span>Generic Android</span></div>
+    <div class="assembly" aria-label="Illustration of a generic Android phone with separated glass, screen, circuit board, battery and enclosure" role="img">
+     <div class="phone-layer enclosure"><i></i></div>
+     <div class="phone-layer board"><i class="cell"></i><i class="chip"></i><i class="camera"></i><i class="ribbon"></i></div>
+     <div class="phone-layer display"></div><div class="phone-layer glass"></div>
+    </div>
+    <button class="assembly-toggle" data-act="toggle-assembly" aria-pressed="true">Exploded view</button>
+   </div>
+   <figcaption>Generic Android assembly <span>Illustrative hardware</span></figcaption>
+  </figure>
+ </div>
+ <section id="features" class="landing-features" aria-label="Features">
+  <article><h2>Device inspection</h2><p>Read battery, memory, storage and Android build information from an authorized handset.</p></article>
+  <article><h2>Live monitoring</h2><p>Sample available performance metrics and export a history for review.</p></article>
+  <article><h2>Repair evidence</h2><p>Record hands-on checks and compare saved inspection reports.</p></article>
+ </section>
+</div>
+<div id="studio">
+ <aside><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"></rect><path d="M8.7 12h2l1.25-2.5 2.2 5 1.3-2.5h1.1"></path><path d="M10 5.5h4"></path><circle cx="12" cy="18.5" r="0.7"></circle></svg></span> Fieldbench <span class="edition">Studio</span></div>
+ <nav aria-label="Workspace">
+  <span class="nav-label">Workbench</span><button class="studio-home" data-act="close-studio"><span aria-hidden="true">⌂</span> Home</button>
+  <button data-tab="Inspection"><span aria-hidden="true">▣</span> Inspection</button>
+  <button data-tab="Hardware"><span aria-hidden="true">▤</span> Hardware checks</button>
+  <span class="nav-label">Evidence</span><button data-tab="Monitor"><span aria-hidden="true">⌁</span> Live monitor</button>
+  <button data-tab="Reports"><span aria-hidden="true">▧</span> Job reports</button>
+  <span class="nav-label">Resources</span><button data-tab="Guide"><span aria-hidden="true">◫</span> Beginner guide</button>
+  <button data-tab="Inventory"><span aria-hidden="true">⊞</span> Software inventory</button>
+ </nav><div class="sidefoot">Local workstation</div></aside>
+ <main><header><div>Workbench <span>/</span> <strong id="crumb">Inspection</strong></div><label>Workspace <select id="mode"><option value="live">Live devices</option><option value="demo">Simulation</option></select></label></header>
+ <div id="demoFlag" hidden>SIMULATION — All readings and reports in this workspace are fictional.</div>
+ <section class="heading"><div><h1 id="title" tabindex="-1">Inspection</h1></div><div class="controls"><select aria-label="Selected Android device" id="device"></select><button id="refresh" title="Refresh connected devices">Refresh</button></div></section>
+ <p role="status" id="status"></p><div id="view"></div></main>
+</div>
+<div id="printout"></div><script type="module" src="/app.mjs"></script></body></html>

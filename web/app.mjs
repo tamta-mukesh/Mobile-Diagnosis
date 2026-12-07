@@ -3,8 +3,14 @@ import {guide} from './guide.mjs'
 
 const $=id=>document.getElementById(id)
 const esc=v=>String(v??'Unavailable').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-let token=location.hash.slice(1)||sessionStorage.getItem('fieldbench-session')||''
-if(location.hash){sessionStorage.setItem('fieldbench-session',token);history.replaceState(null,'',location.pathname)}
+const hosted=Boolean(document.documentElement.dataset.usb)
+let token=hosted?'':location.hash.slice(1)||sessionStorage.getItem('fieldbench-session')||''
+if(!hosted&&location.hash){sessionStorage.setItem('fieldbench-session',token);history.replaceState(null,'',location.pathname)}
+if(hosted){
+ const syncRoute=()=>{document.documentElement.dataset.studio=String(location.hash==='#workbench')}
+ window.addEventListener('hashchange',syncRoute)
+ syncRoute()
+}
 let mode='live',tab='Inspection',list=[],id='',snap=null,inventory=null,observations={},samples=[],monitor=false,interval=5,series='Memory used (%)',timer,step=0,epoch=0,scanning=false,sequence=0,deviceSync=0,job={},selectedReport='',compareReport=''
 if(document.documentElement.dataset.offline){mode='demo';$('mode').value='demo';$('mode').disabled=true}
 const hardware={
@@ -68,12 +74,15 @@ async function scan(kind){
  finally{if(version===epoch){scanning=false;render()}}
 }
 function inspection(){
- const h=`<section class="panel hero"><p class="eyebrow">${mode==='demo'?'SIMULATED DEVICE':'DEVICE CONNECTION'}</p><h2>${esc(device()?.model||'Connect a handset')}</h2><p>${ready()?'Read battery telemetry, memory, storage and build information.':'Connect through the local Android Debug Bridge, or select Simulation to explore a sample repair job.'}</p>${ready()?btn('scan',scanning?'Reading.':'Run inspection',true):''}</section>`
+ const label=mode==='demo'?'Simulated device':ready()?'Authorized session':'Device connection'
+ const summary=snap?`Android ${esc(snap.info.Android)} · API ${esc(snap.info.API)} · Last reading ${esc(new Date(snap.time).toLocaleString())}`:ready()?'Read battery, memory, storage and Android build information.':'Connect an Android handset or switch to Simulation to explore a sample inspection.'
+ const h=`<section class="panel hero"><div><p class="eyebrow">${label}</p><h2>${esc(device()?.model||'Connect a handset')}</h2><p>${summary}</p></div>${ready()?btn('scan',scanning?'Reading.':'Run inspection',true):''}</section>`
  if(!snap && mode==='demo')return h+panel('Inspection profiles',table(['Handset','Sample condition'],[['Pixel 7','Routine inspection with normal readings'],['Workshop handset','Elevated battery temperature and low free storage']]))+panel('Inspect a connected handset',document.documentElement.dataset.hosted?'Download and extract the desktop kit, then follow the setup instructions in README.md to inspect a phone over ADB. <p><a href="/Fieldbench-desktop.zip" download>Download desktop kit</a></p>':'Follow the setup instructions in README.md and start the local launcher to inspect an authorized handset.')
  if(!snap && document.documentElement.dataset.usb)return h+panel('USB setup','<ol><li>Use Chrome or Edge and plug in your Android phone with a USB data cable.</li><li>Enable USB debugging and choose Connect Android.</li><li>Approve debugging on your phone. Fieldbench will run the inspection automatically.</li></ol>')
  if(!snap)return h+panel('Connection guide','<ol><li>Install Android SDK Platform Tools and enable USB debugging on the handset.</li><li>Use a data-capable cable and accept the computer fingerprint on the unlocked phone.</li><li>On Windows, verify the Android ADB interface driver in Device Manager. For wireless debugging, pair and connect using Platform Tools first.</li></ol>')
  const r=snap.reading
- return h+`<div class="metrics">${[['BATTERY',r.level,'%'],['TEMPERATURE',r.temperature,' °C'],['VOLTAGE',r.voltage,' V'],['FREE STORAGE',r.freePercent,'%']].map(([k,v,u])=>`<div class="metric"><small>${k}</small><strong>${v==null?'-':esc(v)+u}</strong></div>`).join('')}</div>`+panel('Diagnostic findings',showChecks(snap.checks))+panel('Device information',table(['Property','Reported value'],Object.entries({...snap.info,'Charging state':r.charge,'Power source':r.source,'Battery technology':r.technology}).map(([k,v])=>[esc(k),esc(v)]))+`<details><summary>Probe evidence</summary><pre>${esc(Object.entries(snap.raw).map(([k,v])=>k+'\n'+v).join('\n\n'))}</pre></details>`)
+ const battery=`<section class="panel battery-panel"><h2>Battery</h2><div class="battery-gauge"><svg viewBox="0 0 180 104" aria-hidden="true"><path class="gauge-track" d="M 14 90 A 76 76 0 0 1 166 90" pathLength="100"/><path class="gauge-fill" d="M 14 90 A 76 76 0 0 1 166 90" pathLength="100" stroke-dasharray="${r.level??0} 100" ${r.level>0?'':'visibility="hidden"'}/></svg><strong>${r.level==null?'Unavailable':esc(r.level)+'%'}</strong></div><p>${r.temperature==null?'Temperature unavailable':`${esc(r.temperature)} °C sensor`}</p></section>`
+ return h+`<div class="telemetry">${battery}<div class="metrics">${[['TEMPERATURE',r.temperature,' °C'],['VOLTAGE',r.voltage,' V'],['FREE STORAGE',r.freePercent,'%']].map(([k,v,u])=>`<div class="metric"><small>${k}</small><strong>${v==null?'-':esc(v)+u}</strong></div>`).join('')}</div></div>`+panel('Diagnostic findings',showChecks(snap.checks))+panel('Device information',table(['Property','Reported value'],Object.entries({...snap.info,'Charging state':r.charge,'Power source':r.source,'Battery technology':r.technology}).map(([k,v])=>[esc(k),esc(v)]))+`<details><summary>Probe evidence</summary><pre>${esc(Object.entries(snap.raw).map(([k,v])=>k+'\n'+v).join('\n\n'))}</pre></details>`)
 }
 function hw(){
  if(!ready())return panel('Hardware checks','Select an authorized handset to record an inspection.')
@@ -130,9 +139,28 @@ function render(){
 function csv(rows){return '\uFEFF'+rows.map(row=>row.map(x=>{let s=String(x??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 document.addEventListener('click',async e=>{
- const t=e.target.closest('button');if(!t)return
+ const t=e.target.closest('button, a[data-act]');if(!t)return
  if(t.dataset.tab){if(tab==='Monitor'){sequence++;monitor=false;clearTimeout(timer)}tab=t.dataset.tab;render();return}
  const a=t.dataset.act
+ if(a==='toggle-assembly'){
+  const exploded=t.getAttribute('aria-pressed')!=='true'
+  t.setAttribute('aria-pressed',String(exploded))
+  t.textContent=exploded?'Exploded view':'Assembled view'
+  $('anatomy').classList.toggle('assembled',!exploded)
+  return
+ }
+ if(hosted&&['open-studio','open-practice','open-guide','close-studio'].includes(a)){
+  e.preventDefault()
+  const home=a==='close-studio'
+  monitor=false;sequence++;clearTimeout(timer)
+  document.documentElement.dataset.studio=String(!home)
+  location.hash=home?'product':'workbench'
+  if(home)return
+  tab=a==='open-guide'?'Guide':'Inspection'
+  const nextMode=a==='open-practice'?'demo':'live'
+  if(mode!==nextMode){reset();mode=nextMode;list=[];id='';selectedReport=compareReport='';$('mode').value=mode}
+  render();$('title').focus();await discover();return
+ }
  if(a==='guide-start'){tab='Inspection';render();return}
  if(t.id==='refresh'){await discover();return}
  if(a==='scan'||a==='inv'){await scan(a==='inv'?'inventory':'inspect');return}
